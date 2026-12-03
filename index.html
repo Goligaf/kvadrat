@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="КВАДРАТ — платформа аренды офисных помещений: кабинеты, open space, переговорные и этажи с реальными планировками и онлайн-заявкой на просмотр.">
+<title>КВАДРАТ — аренда офисных помещений</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <button class="logo" data-action="nav-top" aria-label="На главную">
+      <span class="logo-mark">м²</span>
+      <span class="logo-text">КВАДРАТ<span class="logo-sub">аренда офисов</span></span>
+    </button>
+    <nav class="main-nav" aria-label="Разделы">
+      <button data-action="nav-go" data-target="catalog">Каталог</button>
+      <button data-action="nav-go" data-target="map">Карта</button>
+      <button data-action="nav-go" data-target="analytics">Аналитика</button>
+      <button data-action="nav-go" data-target="how">Как это работает</button>
+    </nav>
+    <div class="header-actions">
+      <button class="header-button" data-action="open-favorites" aria-label="Избранное">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>
+        <span class="header-button-label">Избранное</span>
+        <span class="count-badge zero" id="favorites-count">0</span>
+      </button>
+      <button class="header-button" data-action="open-requests" aria-label="Мои заявки">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>
+        <span class="header-button-label">Заявки</span>
+        <span class="count-badge zero" id="requests-count">0</span>
+      </button>
+      <button class="btn btn-primary" data-action="open-create">Разместить офис</button>
+      <button class="icon-button" id="burger-button" aria-label="Меню">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button data-action="nav-go" data-target="catalog">Каталог</button>
+  <button data-action="nav-go" data-target="map">Карта</button>
+  <button data-action="nav-go" data-target="analytics">Аналитика</button>
+  <button data-action="nav-go" data-target="how">Как это работает</button>
+  <button data-action="open-favorites">Избранное</button>
+  <button data-action="open-requests">Мои заявки</button>
+  <button class="btn btn-primary" data-action="open-create">Разместить офис</button>
+</div>
+
+<main>
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Аренда офисных помещений</h1>
+        <p class="hero-lead">Кабинеты, open space, переговорные и целые этажи. Реальные планировки, прозрачные ставки и запись на просмотр онлайн.</p>
+        <form class="hero-search" id="hero-search">
+          <input class="input" id="hero-query" type="text" placeholder="Район, бизнес-центр, метро" aria-label="Поиск">
+          <select class="input" id="hero-district" aria-label="Район"><option value="all">Все районы</option></select>
+          <select class="input" id="hero-budget" aria-label="Бюджет">
+            <option value="any">Любой бюджет</option>
+            <option value="b1">До 60 000 ₽</option>
+            <option value="b2">60–150 тыс. ₽</option>
+            <option value="b3">150–400 тыс. ₽</option>
+            <option value="b4">От 400 тыс. ₽</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Подобрать</button>
+        </form>
+        <div class="quick-links">
+          <button class="chip" data-action="preset" data-preset="city">Москва-Сити</button>
+          <button class="chip" data-action="preset" data-preset="cheap-cabinet">Кабинет до 40 000 ₽</button>
+          <button class="chip" data-action="preset" data-preset="large-open">Open space от 100 м²</button>
+          <button class="chip" data-action="preset" data-preset="floor">Целый этаж</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b id="stat-objects">—</b><span>объектов в каталоге</span></div>
+          <div class="stat"><b id="stat-districts">—</b><span>районов</span></div>
+          <div class="stat"><b id="stat-rate">—</b><span>средняя ставка, ₽/м²·мес</span></div>
+        </div>
+      </div>
+      <div class="hero-featured">
+        <div class="featured-card">
+          <div class="featured-plan" id="featured-plan"></div>
+          <div class="featured-caption">
+            <div>
+              <b>БЦ «Меридиан» — этаж целиком</b>
+              <span>Пресненская наб., 8 · 320 м² · этаж 4/12</span>
+            </div>
+            <button class="btn btn-secondary btn-small" data-action="open" data-id="l1">Подробнее</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog" data-section="catalog">
+    <div class="container">
+      <div class="section-head">
+        <h2>Каталог</h2>
+        <p id="catalog-subtitle">Свободные площади с подтверждёнными планировками.</p>
+      </div>
+
+      <div class="saved-row">
+        <span class="saved-label">Подборки</span>
+        <div class="saved-chips" id="saved-views"></div>
+        <div class="save-wrap">
+          <button class="chip chip-dashed" data-action="save-view-open">Сохранить текущую</button>
+          <form class="save-form" id="save-view-form" hidden>
+            <input class="input" id="save-view-name" placeholder="Название подборки" maxlength="24" aria-label="Название подборки">
+            <button class="btn btn-primary btn-small" type="submit">ОК</button>
+            <button class="icon-button" type="button" data-action="save-view-cancel" aria-label="Отмена">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <b id="results-count">—</b>
+          <button class="text-button" id="reset-filters-link" data-action="reset-filters" hidden>Сбросить фильтры</button>
+        </div>
+        <div class="toolbar-right">
+          <button class="chip" id="favorites-filter" data-action="toggle-favorites-filter">
+            <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.6 0 3.1.8 4 2.1C12.9 5.8 14.4 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>
+            Избранное · <span id="favorites-filter-count">0</span>
+          </button>
+          <button class="icon-button only-mobile" id="filters-button" data-action="open-filters" aria-label="Фильтры">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span class="mini-count" id="filters-count" hidden></span>
+          </button>
+          <select class="input sort-select" id="sort-select" aria-label="Сортировка">
+            <option value="recommended">Рекомендуемые</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="area-desc">Больше площадь</option>
+            <option value="rating-desc">Выше рейтинг</option>
+            <option value="newest">Сначала новые</option>
+          </select>
+          <div class="view-switch" role="group" aria-label="Вид каталога">
+            <button data-action="set-view" data-view="grid" class="active" title="Сетка" aria-label="Сетка">
+              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button data-action="set-view" data-view="list" title="Список" aria-label="Список">
+              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>
+            </button>
+            <button data-action="set-view" data-view="map" title="Карта" aria-label="Карта">
+              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+            </button>
+          </div>
+          <button class="icon-button" data-action="download-csv" title="Скачать подборку в CSV" aria-label="Скачать CSV">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filters" id="filters-panel" aria-label="Фильтры">
+          <div class="filters-head">
+            <b>Фильтры</b>
+            <button class="icon-button" data-action="close-layer" aria-label="Закрыть фильтры">
+              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="filters-body">
+            <div class="filter-group">
+              <span class="field-label">Поиск</span>
+              <input class="input" id="filter-query" type="text" placeholder="Название, адрес, метро">
+            </div>
+            <div class="filter-group">
+              <span class="field-label">Тип помещения</span>
+              <div class="chips" id="type-chips"></div>
+            </div>
+            <div class="filter-group">
+              <span class="field-label">Район</span>
+              <select class="input" id="district-select"><option value="all">Все районы</option></select>
+            </div>
+            <div class="filter-group">
+              <span class="field-label">Класс</span>
+              <div class="chips" id="class-chips"></div>
+            </div>
+            <div class="filter-group">
+              <span class="field-label">Цена, ₽/мес</span>
+              <div class="range">
+                <div class="range-track"><div class="range-fill" id="price-fill"></div></div>
+                <input type="range" id="price-min" min="0" max="800000" step="5000" value="0" aria-label="Цена от">
+                <input type="range" id="price-max" min="0" max="800000" step="5000" value="800000" aria-label="Цена до">
+              </div>
+              <div class="range-labels"><span id="price-min-label">0 ₽</span><span id="price-max-label">800 000+ ₽</span></div>
+            </div>
+            <div class="filter-group">
+              <span class="field-label">Площадь, м²</span>
+              <div class="range">
+                <div class="range-track"><div class="range-fill" id="area-fill"></div></div>
+                <input type="range" id="area-min" min="0" max="600" step="5" value="0" aria-label="Площадь от">
+                <input type="range" id="area-max" min="0" max="600" step="5" value="600" aria-label="Площадь до">
+              </div>
+              <div class="range-labels"><span id="area-min-label">0 м²</span><span id="area-max-label">600+ м²</span></div>
+            </div>
+            <div class="filter-group">
+              <span class="field-label">Рабочих мест, не меньше</span>
+              <div class="stepper">
+                <button class="icon-button" data-action="seats-step" data-step="-1" aria-label="Меньше мест">
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+                </button>
+                <b id="seats-value">Любое</b>
+                <button class="icon-button" data-action="seats-step" data-step="1" aria-label="Больше мест">
+                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <span class="field-label">Удобства</span>
+              <div class="chips" id="amenity-chips"></div>
+            </div>
+            <div class="filter-group">
+              <label class="switch"><input type="checkbox" id="new-only"><span class="switch-track"></span>Только новые объекты</label>
+            </div>
+            <button class="btn btn-secondary btn-block" data-action="reset-filters">Сбросить всё</button>
+          </div>
+          <div class="filters-apply">
+            <button class="btn btn-primary btn-block" id="apply-filters-button" data-action="apply-filters">Показать объекты</button>
+          </div>
+        </aside>
+
+        <div class="catalog-content">
+          <div class="cards" id="grid-view"></div>
+          <div class="rows" id="list-view" hidden></div>
+          <div class="map-layout" id="map-wrap" hidden>
+            <div class="map-main">
+              <svg id="map-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-label="Схема расположения офисов"></svg>
+              <div class="map-legend" id="map-legend"></div>
+              <div class="map-controls">
+                <button class="icon-button" data-action="map-zoom" data-dir="in" aria-label="Приблизить">
+                  <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+                <button class="icon-button" data-action="map-zoom" data-dir="out" aria-label="Отдалить">
+                  <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+                </button>
+                <button class="icon-button" data-action="map-reset" aria-label="Сбросить вид">
+                  <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                </button>
+              </div>
+              <div class="map-hint">Колесо мыши — масштаб, перетаскивание — перемещение</div>
+            </div>
+            <aside class="map-list" id="map-list" aria-label="Объекты на карте"></aside>
+          </div>
+          <div class="empty" id="empty-state" hidden>
+            <h3 id="empty-title">Ничего не найдено</h3>
+            <p id="empty-text">Попробуйте изменить фильтры: расширьте бюджет, площадь или район.</p>
+            <button class="btn btn-primary" data-action="reset-filters">Сбросить фильтры</button>
+          </div>
+          <button class="btn btn-secondary load-more" id="load-more" data-action="load-more" hidden>Показать ещё</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="analytics" data-section="analytics">
+    <div class="container">
+      <div class="section-head">
+        <h2>Аналитика</h2>
+        <p>Показатели рассчитываются по текущим объектам каталога.</p>
+      </div>
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="analytics-head"><b>Средняя ставка по районам</b><span>₽/м² в месяц</span></div>
+          <div id="bars-body"></div>
+          <div class="analytics-note">Без НДС и эксплуатационных расходов</div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-head"><b>Вакантность по месяцам</b><span>%</span></div>
+          <div class="chart-legend">
+            <span><i class="legend-solid"></i>Класс A</span>
+            <span><i class="legend-dashed"></i>Класс B</span>
+          </div>
+          <div id="line-body"></div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-head"><b>Структура предложения</b><span>по типам</span></div>
+          <div class="donut-wrap" id="donut-body"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" data-section="how">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как это работает</h2>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-number">1</span>
+          <h3>Подбор</h3>
+          <p>Фильтры по бюджету, площади, числу мест и удобствам. В каждой карточке — план помещения с размерами зон.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-number">2</span>
+          <h3>Просмотр</h3>
+          <p>Оставьте заявку с датой и временем. Арендодатель подтверждает просмотр, статус виден в разделе «Заявки».</p>
+        </div>
+        <div class="step-card">
+          <span class="step-number">3</span>
+          <h3>Договор</h3>
+          <p>Смета показана заранее: аренда, эксплуатация и депозит. Комиссия платформы — 0 ₽.</p>
+        </div>
+      </div>
+      <div class="cta-panel">
+        <div class="cta-text">
+          <h2>Сдаёте офис?</h2>
+          <p>Разместите объект бесплатно. Модерация занимает до двух часов, заявки приходят сразу после публикации.</p>
+        </div>
+        <div class="cta-side">
+          <button class="btn btn-primary" data-action="open-create">Разместить объект</button>
+          <span>Размещение и комиссия — 0 ₽</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <button class="logo" data-action="nav-top" aria-label="Наверх">
+          <span class="logo-mark">м²</span>
+          <span class="logo-text">КВАДРАТ<span class="logo-sub">аренда офисов</span></span>
+        </button>
+        <p>Платформа аренды офисных помещений: кабинеты, open space, переговорные и этажи.</p>
+      </div>
+      <div class="footer-col">
+        <b>Арендаторам</b>
+        <button data-action="nav-go" data-target="catalog">Каталог объектов</button>
+        <button data-action="nav-go" data-target="map">Карта офисов</button>
+        <button data-action="open-favorites">Избранное</button>
+        <button data-action="open-requests">Мои заявки</button>
+        <button data-action="download-csv">Выгрузка подборки CSV</button>
+      </div>
+      <div class="footer-col">
+        <b>Арендодателям</b>
+        <button data-action="open-create">Разместить объект</button>
+        <button data-action="nav-go" data-target="analytics">Аналитика ставок</button>
+        <button data-action="nav-go" data-target="how">Как это работает</button>
+      </div>
+      <div class="footer-col">
+        <b>Контакты</b>
+        <a href="tel:+79999999999">+7 (999) 999-99-99</a>
+        <a href="mailto:astovvv@gmail.com">astovvv@gmail.com</a>
+        <span class="footer-address">г. Астрахань, ул. Куликова, 42</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 КВАДРАТ — аренда офисных помещений</span>
+      <span>Информация на сайте не является публичной офертой</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Панель деталей">
+  <div class="drawer-inner" id="drawer-scroll">
+    <button class="close-button" data-action="close-layer" aria-label="Закрыть">
+      <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="drawer-body"></div>
+  </div>
+</aside>
+
+<div class="modal" id="modal-root" role="dialog" aria-modal="true" aria-label="Диалог">
+  <div class="modal-box" id="modal-box">
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="tray" id="compare-tray">
+  <span class="tray-label">Сравнение · <span id="tray-count">0</span>/3</span>
+  <div class="tray-items" id="tray-items"></div>
+  <button class="btn btn-primary btn-small" id="tray-open" data-action="open-compare">Сравнить</button>
+  <button class="icon-button" data-action="clear-compare" aria-label="Очистить сравнение">
+    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<noscript><div class="noscript">Для работы платформы включите JavaScript.</div></noscript>
+
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/plans.js"></script>
+<script src="js/map.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
